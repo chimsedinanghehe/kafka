@@ -1,0 +1,24 @@
+server:
+  port: 8081
+spring:
+  kafka:
+    bootstrap-servers: localhost:9091,localhost:9092,localhost:9093
+    consumer:
+      group-id: group_id_1
+      auto-offset-reset: earliest
+
+      # 1. SỬ DỤNG ErrorHandlingDeserializer ĐỂ TRÁNH CRASH APP KHI LỖI
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+
+      properties:
+        # 2. KHAI BÁO DESERIALIZER THỰC SỰ LÀ JSON
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+
+        # 3. QUAN TRỌNG NHẤT: BỎ QUA CHECK HEADER TYPE CỦA PRODUCER
+        spring.json.use.type.headers: false
+
+        # 4. TIN CẬY TẤT CẢ PACKAGE
+        spring.json.trusted.packages: "*"
+
+        spring.json.value.default.type: com.example.consumerapp.Student

@@ -1,0 +1,43 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.3.5' // Đã sửa: Chọn phiên bản ổn định
+    id 'io.spring.dependency-management' version '1.1.6'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+description = 'ProducerApp'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // 1. Web MVC (Để tạo API nhận request gửi tin nhắn)
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // 2. Kafka (Thư viện chính để giao tiếp Kafka)
+    implementation 'org.springframework.kafka:spring-kafka'
+
+    // 3. Jackson (Để chuyển đổi Object <-> JSON)
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+
+    // 4. Lombok (Nên dùng: Giúp code model gọn hơn, không cần viết getter/setter)
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // 5. Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.kafka:spring-kafka-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
